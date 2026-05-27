@@ -195,7 +195,7 @@ export const updateAnnouncement = async (req: Request, res: Response) => {
 export const deleteAnnouncement = async (req: Request, res: Response) => {
 	const { announcementId } = req.params;
 
-	const announcement = await Announcement.findByIdAndRemove(announcementId);
+	const announcement = await Announcement.findByIdAndDelete(announcementId);
 
 	if (!announcement) {
 		throw new customAPIErrors("Announcement not found", StatusCodes.NOT_FOUND);
