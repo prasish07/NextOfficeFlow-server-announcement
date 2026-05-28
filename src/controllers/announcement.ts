@@ -2,7 +2,7 @@ import { StatusCodes } from "http-status-codes";
 import { Request, Response } from "express";
 import customAPIErrors from "../errors/customError";
 import { CustomerRequestInterface } from "../middleware/auth.middleware";
-import Announcement from "../modals/announcement";
+import Announcement from "../models/announcement";
 import { sentEmail } from "../utils/mailTransporter";
 import axios from "axios";
 import { config } from "../config/config";
