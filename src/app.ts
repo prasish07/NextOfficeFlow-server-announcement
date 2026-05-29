@@ -22,7 +22,7 @@ const port = config.server.port;
 app.use(helmet());
 app.use(
 	cors({
-		origin: ["http://localhost:3000","https://nextofficeflow.onrender.com"],
+		origin: ["http://localhost:3000", "http://100.125.6.60:3000", "https://nextofficeflow.onrender.com"],
 		methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
 		allowedHeaders: ["Content-Type", "Authorization"],
 		credentials: true,
