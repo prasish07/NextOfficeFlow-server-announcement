@@ -1,3 +1,7 @@
+// Override DNS to use Google DNS — fixes SRV record resolution issues with some routers
+import dns from "dns";
+dns.setServers(["8.8.8.8", "1.1.1.1", "8.8.4.4"]);
+
 import express from "express";
 import "express-async-errors";
 import { DbConnect } from "./db/DbConnect.js";
@@ -18,7 +22,7 @@ const port = config.server.port;
 app.use(helmet());
 app.use(
 	cors({
-		origin: ["http://localhost:3000","https://nextofficeflow.onrender.com"],
+		origin: ["http://localhost:3000", "http://100.125.6.60:3000", "https://nextofficeflow.onrender.com"],
 		methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
 		allowedHeaders: ["Content-Type", "Authorization"],
 		credentials: true,
